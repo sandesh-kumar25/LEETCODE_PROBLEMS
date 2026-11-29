@@ -1,27 +1,36 @@
 class Solution {
 public:
-    bool dfs(int node,int destination,vector<vector<int>>& adj,vector<int>& visited) {
-        if(node==destination) return true;
-        visited[node]=1;
-        for(int next:adj[node]){
-            if(!visited[next]) {
-                if(dfs(next,destination,adj,visited)){
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-    bool validPath(int n,vector<vector<int>>& edges,int source,int destination) {
-        vector<vector<int>> adj(n);
-        for(auto edge:edges){
-            int u=edge[0];
-            int v=edge[1];
-            adj[u].push_back(v);
-            adj[v].push_back(u);
-        }
-        vector<int> visited(n,0);
+    vector<int> parent,size;
 
-        return dfs(source,destination,adj,visited);
+    int find(int x) {
+        if(parent[x]==x) return x;
+        return parent[x]=find(parent[x]);
+    }
+
+    void unite(int a,int b) {
+        a=find(a);
+        b=find(b);
+
+        if(a==b) return;
+
+        if(size[a]<size[b]) swap(a,b);
+
+        parent[b]=a;
+        size[a]+=size[b];
+    }
+
+    bool validPath(int n,vector<vector<int>>& edges,int source,int destination) {
+        parent.resize(n);
+        size.assign(n,1);
+
+        for(int i=0;i<n;i++) {
+            parent[i]=i;
+        }
+
+        for(auto& edge:edges) {
+            unite(edge[0],edge[1]);
+        }
+
+        return find(source)==find(destination);
     }
 };
