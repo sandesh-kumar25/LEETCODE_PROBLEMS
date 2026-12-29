@@ -9,7 +9,7 @@ public:
         for(auto &e : edges) {
             pre[e[1]] |= (1 << e[0]);
         }
-
+    // here dp[mask]=Maximum profit for processed nodes
         vector<long long> dp(total, -1);
         dp[0] = 0;
 
@@ -29,6 +29,7 @@ public:
                    (pre[i] & mask) == pre[i]) {
                     int newMask=mask | (1 << i);
 
+                //for updating max profit
                     long long profit =dp[mask] + 1LL * score[i] * pos;
 
                     dp[newMask] = max(dp[newMask], profit);
